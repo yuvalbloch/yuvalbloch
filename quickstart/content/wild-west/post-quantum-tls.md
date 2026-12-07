@@ -20,13 +20,13 @@ For most companies, "post-quantum" starts with something boring: the **base imag
 
 A public table, re-run every night, of real TLS handshakes:
 
-- **What's tested:** 30 popular official client images (Python, Java, Node.js, Go, Debian, Ubuntu, Alpine, Red Hat UBI, curl) and 5 server images (nginx, HAProxy, Caddy).
+- **What's tested:** 78 client images (Python, Java, Node.js, Go, Ruby, PHP and .NET, including the short tags people actually write like `python:3.12`, plus Google distroless and Chainguard images; Debian, Ubuntu, Alpine, Red Hat, Rocky, Alma, Amazon Linux and Fedora) and 5 server images (nginx, HAProxy, Caddy). Each image has its own page with its history.
 - **Three questions per image:** is it post-quantum with **default settings**? Can it do the two **CNSA 2.0** options (the P-384 + ML-KEM-1024 hybrid, and pure ML-KEM-1024)? And when you ask for post-quantum, does it **silently fall back** instead of failing?
-- **How:** each image runs a tiny HTTPS client with its own runtime against a reference server that supports every post-quantum option and reports what was really negotiated. About 110 handshakes a night, in about 8 minutes.
+- **How:** each image runs a tiny HTTPS client with its own runtime against a reference server that supports every post-quantum option and reports what was really negotiated. About 250 handshakes a night, in about 13 minutes.
 - **Traps:** five common ways post-quantum gets lost without any error, re-tested every night.
 - **Check your Dockerfile:** paste it and see the result for every image in it.
 
-**First findings (6 December 2026):** 25 of 35 images are post-quantum by default, but **Ubuntu 24.04, Red Hat UBI 9, Java 21 and Python on Debian bookworm are not**. On Python bookworm images, asking for the CNSA settings is silently ignored and the connection stays classical. No Java version can do pure ML-KEM-1024 yet, including Java 27.
+**First findings (7 December 2026):** 62 of 83 images are post-quantum by default. Not post-quantum by default: **every .NET runtime image, Java 21 (including Google's distroless), Ubuntu 24.04, Amazon Linux 2023, Red Hat UBI 9 / Rocky 9 / Alma 9, and Python on Debian bookworm**. The Red Hat family and Amazon Linux support it but don't turn it on. On Python bookworm and .NET images, asking for the CNSA settings through an OpenSSL config file is silently ignored and the connection stays classical. No Java version can do pure ML-KEM-1024 yet, including Java 27.
 
 ## Why this one
 
